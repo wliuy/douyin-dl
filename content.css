@@ -1,0 +1,401 @@
+/* ============================================================
+   抖存注入样式（dyx- 前缀）
+   与抖音页面样式完全隔离：仅在「基础规则」上做一次 all: initial，
+   :hover / :focus 只覆盖颜色与位移，绝不重置尺寸，避免悬停跳动。
+   ============================================================ */
+
+/* 基础重置——只作用于静态选择器，不带伪类 */
+.dyx-btn-stack,
+.dyx-btn-icon,
+.dyx-download-btn,
+.dyx-addlist-btn,
+.dyx-select-btn,
+.dyx-toast-container,
+.dyx-toast,
+.dyx-search-bar,
+.dyx-search-bar-count,
+.dyx-search-bar-btn {
+  all: initial !important;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+/* ============================================================
+   按钮容器：卡片右上角纵向工具组
+   pointer-events: none 让按钮间隙不遮挡卡片交互
+   ============================================================ */
+.dyx-btn-stack {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 2147483645 !important;
+  pointer-events: none !important;
+  isolation: isolate !important;
+}
+
+.dyx-btn-stack > * {
+  pointer-events: auto !important;
+}
+
+/* 详情页：锚定播放器时仍为 absolute，但浮在播放器内容之上 */
+.dyx-btn-stack--detail {
+  top: 12px !important;
+  right: 12px !important;
+}
+
+/* 单作品播放页：叠在视频右上角，固定定位 + Top Layer 保证置顶可点 */
+.dyx-btn-stack--player {
+  position: fixed !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 2147483647 !important;
+}
+
+/* 卡片常显按钮：脱离卡片容器做 fixed 跟随，不受卡片 hover 遮罩/层级影响 */
+.dyx-btn-stack--card-overlay {
+  position: fixed !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 2147483645 !important;
+}
+
+/* ============================================================
+   圆形玻璃按钮（下载 + 加入列表）
+   固定 34×34，悬停只改颜色/阴影/1px 位移，尺寸恒定不跳动
+   ============================================================ */
+.dyx-download-btn,
+.dyx-addlist-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 11px !important;
+  background: rgba(20, 20, 26, 0.72) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  outline: none !important;
+  pointer-events: auto !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32) !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease !important;
+}
+
+.dyx-download-btn:hover,
+.dyx-addlist-btn:hover {
+  background: rgba(254, 44, 85, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 4px 16px rgba(254, 44, 85, 0.42) !important;
+  transform: translateY(-1px) !important;
+}
+
+.dyx-download-btn:active,
+.dyx-addlist-btn:active {
+  transform: translateY(0) scale(0.96) !important;
+}
+
+.dyx-download-btn:focus-visible,
+.dyx-addlist-btn:focus-visible,
+.dyx-select-btn:focus-visible {
+  box-shadow: 0 0 0 2px rgba(254, 44, 85, 0.65), 0 2px 10px rgba(0, 0, 0, 0.32) !important;
+}
+
+/* 图标：内联 SVG 或进度文字 */
+.dyx-btn-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+}
+
+.dyx-btn-icon svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+}
+
+/* 解析中：只旋转图标环，不旋转整个按钮 */
+.dyx-download-btn[data-dyx-state="resolving"] .dyx-btn-icon {
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid rgba(255, 255, 255, 0.32) !important;
+  border-top-color: #fff !important;
+  border-radius: 50% !important;
+  animation: dyx-spin 0.75s linear infinite !important;
+}
+
+.dyx-download-btn[data-dyx-state="downloading"] {
+  font-size: 11px !important;
+  background: rgba(254, 44, 85, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.dyx-download-btn[data-dyx-state="downloading"] .dyx-btn-icon {
+  width: auto !important;
+  height: auto !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.dyx-download-btn[data-dyx-state="done"],
+.dyx-addlist-btn[data-dyx-addlist-state="added"] {
+  background: rgba(34, 197, 94, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+}
+
+.dyx-download-btn[data-dyx-state="done"]:hover {
+  background: rgba(34, 197, 94, 1) !important;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.42) !important;
+}
+
+.dyx-addlist-btn[data-dyx-addlist-state="added"]:hover {
+  background: rgba(34, 197, 94, 1) !important;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.42) !important;
+}
+
+.dyx-download-btn[data-dyx-state="failed"] {
+  background: rgba(239, 68, 68, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+}
+
+/* 悬停提示：简洁小胶囊，不抢占点击 */
+.dyx-download-btn::after,
+.dyx-addlist-btn::after {
+  content: attr(data-dyx-tip) !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: calc(100% + 8px) !important;
+  transform: translateY(-50%) translateX(4px) !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  background: rgba(20, 20, 26, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dyx-download-btn:hover::after,
+.dyx-addlist-btn:hover::after {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(-50%) translateX(0) !important;
+}
+
+@keyframes dyx-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   搜索页「选择」按钮
+   ============================================================ */
+.dyx-select-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-width: 62px !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 8px !important;
+  background: rgba(20, 20, 26, 0.72) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  outline: none !important;
+  pointer-events: auto !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32) !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease !important;
+}
+
+.dyx-select-btn:hover {
+  background: rgba(254, 44, 85, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 4px 14px rgba(254, 44, 85, 0.38) !important;
+  transform: translateY(-1px) !important;
+}
+
+.dyx-select-btn[data-dyx-select-state="selected"] {
+  background: rgba(34, 197, 94, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+}
+
+.dyx-select-btn[data-dyx-select-state="selected"]:hover {
+  background: rgba(22, 163, 74, 0.96) !important;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.38) !important;
+}
+
+.dyx-select-btn:disabled {
+  cursor: wait !important;
+  opacity: 0.85 !important;
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+.dyx-toast-container {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+}
+
+.dyx-toast {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 320px !important;
+  padding: 10px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-left-width: 3px !important;
+  border-radius: 10px !important;
+  background: rgba(24, 24, 30, 0.94) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  animation: dyx-toast-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+.dyx-toast::before {
+  content: "✓" !important;
+  color: #22c55e !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+.dyx-toast--success { border-left-color: #22c55e !important; }
+.dyx-toast--error { border-left-color: #ef4444 !important; }
+.dyx-toast--error::before { content: "!" !important; color: #ef4444 !important; }
+.dyx-toast--warning { border-left-color: #f59e0b !important; }
+.dyx-toast--warning::before { content: "!" !important; color: #f59e0b !important; }
+
+@keyframes dyx-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   搜索页计数浮条
+   ============================================================ */
+.dyx-search-bar {
+  position: sticky !important;
+  grid-column: 1 / -1 !important;
+  top: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(20, 20, 26, 0.92) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
+  color: #f5f5f7 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  z-index: 2147483645 !important;
+}
+
+.dyx-search-bar-count {
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+
+.dyx-search-bar-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 26px !important;
+  padding: 0 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  outline: none !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.dyx-search-bar-btn:hover {
+  background: rgba(254, 44, 85, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
