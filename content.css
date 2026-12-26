@@ -64,6 +64,23 @@
   z-index: 2147483647 !important;
 }
 
+/* 卡片按钮统一挂到 Top Layer 容器，避免被悬浮预览/播放器遮罩盖住 */
+.dyx-card-layer {
+  all: initial !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+}
+
 /* 卡片常显按钮：脱离卡片容器做 fixed 跟随，不受卡片 hover 遮罩/层级影响 */
 .dyx-btn-stack--card-overlay {
   position: fixed !important;
@@ -71,7 +88,7 @@
   top: auto !important;
   right: auto !important;
   bottom: auto !important;
-  z-index: 2147483645 !important;
+  z-index: 2147483647 !important;
 }
 
 /* 单作品页拖动柄：只出现在播放器按钮组顶部，按住可移动 */
