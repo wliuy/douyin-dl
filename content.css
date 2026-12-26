@@ -489,7 +489,6 @@
   backdrop-filter: blur(12px) !important;
   touch-action: none !important;
   pointer-events: auto !important;
-  will-change: transform !important;
   user-select: none !important;
   -webkit-user-select: none !important;
   white-space: nowrap !important;
