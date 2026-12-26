@@ -65,7 +65,71 @@
 }
 
 /* 卡片按钮统一挂到 Top Layer 容器，避免被悬浮预览/播放器遮罩盖住 */
-.dyx-card-layer {
+.dyx-download-progress {
+  all: initial !important;
+  box-sizing: border-box !important;
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 24px !important;
+  z-index: 2147483646 !important;
+  display: block !important;
+  width: 280px !important;
+  max-width: calc(100vw - 32px) !important;
+  padding: 12px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  background: rgba(20, 20, 26, 0.94) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  pointer-events: none !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.dyx-download-progress[hidden] {
+  display: none !important;
+}
+
+.dyx-download-progress-title {
+  all: initial !important;
+  display: block !important;
+  overflow: hidden !important;
+  color: #fff !important;
+  font: 600 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.dyx-download-progress-track {
+  all: initial !important;
+  display: block !important;
+  height: 6px !important;
+  margin: 9px 0 7px !important;
+  overflow: hidden !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.dyx-download-progress-fill {
+  all: initial !important;
+  display: block !important;
+  width: 0%;
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: #fe2c55 !important;
+  transition: width 0.14s linear !important;
+}
+
+.dyx-download-progress-meta {
+  all: initial !important;
+  display: block !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  font: 400 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+}
+
   all: initial !important;
   display: block !important;
   position: fixed !important;
