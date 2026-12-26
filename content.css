@@ -64,7 +64,6 @@
   z-index: 2147483647 !important;
 }
 
-/* 卡片按钮统一挂到 Top Layer 容器，避免被悬浮预览/播放器遮罩盖住 */
 .dyx-download-progress {
   all: initial !important;
   box-sizing: border-box !important;
@@ -116,7 +115,7 @@
 .dyx-download-progress-fill {
   all: initial !important;
   display: block !important;
-  width: 0%;
+  width: 0% !important;
   height: 100% !important;
   border-radius: 999px !important;
   background: #fe2c55 !important;
@@ -130,6 +129,8 @@
   font: 400 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important;
 }
 
+/* 卡片按钮统一挂到 Top Layer 容器，避免被悬浮预览/播放器遮罩盖住 */
+.dyx-card-layer {
   all: initial !important;
   display: block !important;
   position: fixed !important;

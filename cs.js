@@ -100,17 +100,17 @@ function dyxProgressShow(e){
   }
   clearTimeout(dyxProgressTimer),dyxProgressEl.hidden=!1;
   let t=dyxProgressEl.querySelector(".dyx-download-progress-title"),n=dyxProgressEl.querySelector(".dyx-download-progress-fill"),r=dyxProgressEl.querySelector(".dyx-download-progress-meta");
-  t&&(t.textContent=e||"下载中…"),n&&(n.style.width="0%"),r&&(r.textContent="准备中…")
+  t&&(t.textContent=e||"下载中…"),n&&n.style.setProperty("width","0%","important"),r&&(r.textContent="准备中…")
 }
 function dyxProgressUpdate(e,t){
   if(!dyxProgressEl)return;
   let n=dyxProgressEl.querySelector(".dyx-download-progress-fill"),r=dyxProgressEl.querySelector(".dyx-download-progress-meta"),i=t?.received||0,o=t?.total||0,c=t?.count||0;
-  e>=0&&n&&(n.style.width=`${Math.min(100,Math.max(0,e))}%`),r&&(r.textContent=`${e>=0?`${Math.round(e)}% · `:""}${c?`${i+1}/${c} 张`:dyxSize(i)}${o>0?` / ${dyxSize(o)}`:""}`)
+  e>=0&&n&&n.style.setProperty("width",`${Math.min(100,Math.max(0,e))}%`,"important"),r&&(r.textContent=`${e>=0?`${Math.round(e)}% · `:""}${c?`${i+1}/${c} 张`:dyxSize(i)}${o>0?` / ${dyxSize(o)}`:""}`)
 }
 function dyxProgressFinish(e,t="success"){
   if(!dyxProgressEl)return;
   let n=dyxProgressEl.querySelector(".dyx-download-progress-fill"),r=dyxProgressEl.querySelector(".dyx-download-progress-meta");
-  n&&(n.style.width=t==="success"?"100%":"0%"),r&&(r.textContent=e||(t==="success"?"已完成":"失败"));
+  n&&n.style.setProperty("width",t==="success"?"100%":"0%","important"),r&&(r.textContent=e||(t==="success"?"已完成":"失败"));
   clearTimeout(dyxProgressTimer),dyxProgressTimer=setTimeout(()=>{dyxProgressEl&&(dyxProgressEl.hidden=!0)},t==="success"?1600:3200)
 }
 async function Et(e,t){
