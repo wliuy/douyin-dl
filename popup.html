@@ -12,14 +12,14 @@
   </header>
 
   <nav class="dyx-tabs">
-    <button class="dyx-tab" data-tab="list">列表</button>
+    <button class="dyx-tab dyx-tab--active" data-tab="list">列表</button>
     <button class="dyx-tab" data-tab="export">导出</button>
-    <button class="dyx-tab dyx-tab--active" data-tab="settings">设置</button>
+    <button class="dyx-tab" data-tab="settings">设置</button>
   </nav>
 
   <main class="dyx-main">
     <!-- 列表 tab -->
-    <section class="dyx-panel" data-panel="list" hidden>
+    <section class="dyx-panel dyx-panel--active" data-panel="list">
       <div class="dyx-list-summary" id="dyx-list-summary">
         <p class="dyx-list-count" id="dyx-list-count">批量列表：0 条</p>
         <div class="dyx-list-thumbs" id="dyx-list-thumbs"></div>
@@ -45,7 +45,7 @@
     </section>
 
     <!-- 设置 tab -->
-    <section class="dyx-panel dyx-panel--active" data-panel="settings">
+    <section class="dyx-panel" data-panel="settings" hidden>
       <div class="dyx-field">
         <label class="dyx-label" for="dyx-format">文件名模板</label>
         <select class="dyx-select" id="dyx-format">

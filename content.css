@@ -10,6 +10,7 @@
 .dyx-drag-handle,
 .dyx-download-btn,
 .dyx-addlist-btn,
+.dyx-openbatch-btn,
 .dyx-select-btn,
 .dyx-toast-container,
 .dyx-toast,
@@ -162,12 +163,12 @@
   align-items: center !important;
   justify-content: center !important;
   flex: 0 0 auto !important;
-  width: 34px !important;
-  height: 12px !important;
-  margin: 0 !important;
+  width: 52px !important;
+  height: 28px !important;
+  margin: 0 0 2px !important;
   padding: 0 !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 8px !important;
   background: rgba(20, 20, 26, 0.72) !important;
   -webkit-backdrop-filter: blur(10px) !important;
   backdrop-filter: blur(10px) !important;
@@ -180,9 +181,9 @@
 
 .dyx-drag-handle::before {
   content: "" !important;
-  width: 16px !important;
-  height: 4px !important;
-  border-radius: 2px !important;
+  width: 30px !important;
+  height: 5px !important;
+  border-radius: 3px !important;
   background: repeating-linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.6) 0 3px,
@@ -199,7 +200,8 @@
    固定 34×34，悬停只改颜色/阴影/1px 位移，尺寸恒定不跳动
    ============================================================ */
 .dyx-download-btn,
-.dyx-addlist-btn {
+.dyx-addlist-btn,
+.dyx-openbatch-btn {
   position: relative !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -233,7 +235,8 @@
 }
 
 .dyx-download-btn:hover,
-.dyx-addlist-btn:hover {
+.dyx-addlist-btn:hover,
+.dyx-openbatch-btn:hover {
   background: rgba(254, 44, 85, 0.94) !important;
   border-color: rgba(255, 255, 255, 0.45) !important;
   box-shadow: 0 4px 16px rgba(254, 44, 85, 0.42) !important;
@@ -241,12 +244,14 @@
 }
 
 .dyx-download-btn:active,
-.dyx-addlist-btn:active {
+.dyx-addlist-btn:active,
+.dyx-openbatch-btn:active {
   transform: translateY(0) scale(0.96) !important;
 }
 
 .dyx-download-btn:focus-visible,
 .dyx-addlist-btn:focus-visible,
+.dyx-openbatch-btn:focus-visible,
 .dyx-select-btn:focus-visible {
   box-shadow: 0 0 0 2px rgba(254, 44, 85, 0.65), 0 2px 10px rgba(0, 0, 0, 0.32) !important;
 }
@@ -321,7 +326,8 @@
 
 /* 悬停提示：简洁小胶囊，不抢占点击 */
 .dyx-download-btn::after,
-.dyx-addlist-btn::after {
+.dyx-addlist-btn::after,
+.dyx-openbatch-btn::after {
   content: attr(data-dyx-tip) !important;
   position: absolute !important;
   top: 50% !important;
@@ -344,7 +350,8 @@
 }
 
 .dyx-download-btn:hover::after,
-.dyx-addlist-btn:hover::after {
+.dyx-addlist-btn:hover::after,
+.dyx-openbatch-btn:hover::after {
   opacity: 1 !important;
   visibility: visible !important;
   transform: translateY(-50%) translateX(0) !important;
@@ -522,8 +529,29 @@
 }
 
 /* ============================================================
-   本页全部加入：右侧可拖动悬浮按钮
+   本页全部加入：右侧可拖动悬浮按钮组
    ============================================================ */
+.dyx-quick-group {
+  all: initial !important;
+  box-sizing: border-box !important;
+  position: fixed !important;
+  right: 16px !important;
+  top: 55vh !important;
+  z-index: 2147483646 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: auto !important;
+}
+
+.dyx-quick-group[hidden] {
+  display: none !important;
+}
+
 .dyx-quick-add,
 .dyx-quick-add * {
   all: initial !important;
@@ -534,10 +562,11 @@
 }
 
 .dyx-quick-add {
-  position: fixed !important;
-  right: 16px !important;
-  top: 55vh !important;
-  z-index: 2147483646 !important;
+  position: static !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  z-index: auto !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -626,4 +655,62 @@
   display: block !important;
   font-size: 14px !important;
   line-height: 20px !important;
+}
+
+
+/* 悬浮组内的批量页面入口 */
+.dyx-quick-open.dyx-openbatch-btn {
+  all: initial !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  background: rgba(20, 20, 26, 0.94) !important;
+  color: #fff !important;
+  font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+  white-space: nowrap !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  outline: none !important;
+}
+
+.dyx-quick-open.dyx-openbatch-btn:hover {
+  background: rgba(254, 44, 85, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.dyx-quick-open .dyx-btn-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.dyx-quick-open .dyx-btn-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.dyx-quick-open .dyx-openbatch-label {
+  display: inline-block !important;
+  color: #fff !important;
+  font: inherit !important;
+  line-height: 1 !important;
+}
+
+.dyx-quick-open.dyx-openbatch-btn::after {
+  display: none !important;
 }
