@@ -439,7 +439,7 @@ body.dyx-batch {
 .dyx-card-live-badge {
   position: absolute;
   top: 8px;
-  left: 8px;
+  right: 8px;
   background: rgba(254, 44, 85, 0.9);
   color: #fff;
   font-size: 11px;

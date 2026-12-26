@@ -8,21 +8,44 @@ function dyxQuickWorks(e){
   for(let o of n){
     if(!o||!o.vid||o.el===document.body||t.has(o.vid))continue;
     let i=o.el;
-    if(!(i.matches&&i.matches(U.feed))&&!dyxCardUsable(i))continue;
+    if(!(i.matches&&i.matches(U.feed))){
+      if(!i.isConnected||i.closest?.("header,nav,aside,[role=navigation],[role=banner]"))continue;
+      let c=i.getBoundingClientRect();
+      if(c.width<40||c.height<40)continue;
+    }
     t.add(o.vid),r.push(o);
   }
+  return r;
+}
+function dyxQuickFallbackWorks(){
+  let e=C(),r=[],t=new Set();
+  if(e!=="user"&&e!=="search")return r;
+  document.querySelectorAll('a[href*="/video/"],a[href*="/note/"]').forEach(a=>{
+    let m=(a.getAttribute("href")||a.href||"").match(/\/(?:video|note)\/(\d+)/);
+    if(!m||t.has(m[1]))return;
+    let n=e==="search"?(a.closest('.search-result-card, [data-e2e="search-result-card"]')||W(a)):(a.closest('[data-e2e="user-post-item"]')||a.closest("li")||W(a));
+    if(!n||n===document.body||n.closest?.("header,nav,aside,[role=navigation],[role=banner]"))return;
+    let c=n.getBoundingClientRect();
+    if(c.width<40||c.height<40)return;
+    t.add(m[1]),r.push({el:n,vid:m[1]});
+  });
   return r;
 }
 function dyxPageWorks(){
   let e=C();
   if(e==="detail")return [];
-  try{return e==="search"?Re(Array.from(w.entries())):ke()}catch{return []}
+  try{
+    let n=e==="search"?Re(Array.from(w.entries())):ke(),r=dyxQuickFallbackWorks();
+    if(!r.length)return n;
+    let t=new Set(n.map(o=>o.vid));
+    return n.concat(r.filter(o=>!t.has(o.vid)));
+  }catch{return []}
 }
 function dyxQuickEnsure(){
   if(dyxQuickBtn&&dyxQuickBtn.isConnected)return dyxQuickBtn;
   let e=document.createElement("button");
   e.id="dyx-quick-add",e.type="button",e.className="dyx-quick-add",e.hidden=!0,e.title="拖动调整位置；点击加入本页全部作品",e.innerHTML='<span class="dyx-quick-plus">＋</span><span class="dyx-quick-label">全部加入</span><span class="dyx-quick-count"></span>';
-  document.body?.appendChild(e),dyxQuickBtn=e,dyxQuickBindDrag(e),dyxQuickApply();
+  dyxCardRoot().appendChild(e),dyxQuickBtn=e,dyxQuickBindDrag(e),dyxQuickApply();
   return e;
 }
 function dyxQuickApply(){
@@ -44,8 +67,8 @@ function dyxQuickSetBusy(e,t){if(!dyxQuickBtn)return;let n=dyxQuickBtn.querySele
 function dyxHideQuick(){dyxQuickBtn&&(dyxQuickBtn.hidden=!0)}
 function dyxQuickUpdateQuick(e){
   dyxQuickEnsure();
-  let t=dyxQuickWorks(e);
-  if(C()==="detail"||mt()||t.length<2){dyxHideQuick();return}
+  let t=dyxQuickWorks();
+  if(C()==="detail"||dyxModalOpen()||t.length<2){dyxHideQuick();return}
   dyxQuickBtn.hidden=!1,dyxQuickAdding||dyxQuickSetIdle(t.length);
 }
 async function dyxAddAllWorks(){
