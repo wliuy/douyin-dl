@@ -7,6 +7,7 @@
 /* 基础重置——只作用于静态选择器，不带伪类 */
 .dyx-btn-stack,
 .dyx-btn-icon,
+.dyx-drag-handle,
 .dyx-download-btn,
 .dyx-addlist-btn,
 .dyx-openbatch-btn,
@@ -62,7 +63,6 @@
   right: auto !important;
   bottom: auto !important;
   z-index: 2147483647 !important;
-  touch-action: none !important;
 }
 
 .dyx-btn-stack--player.dyx-dragging {
@@ -159,6 +159,59 @@
   right: auto !important;
   bottom: auto !important;
   z-index: 2147483647 !important;
+}
+
+/* 单作品页专用拖动按钮：只有这里会触发移动，避免和下载/加入按钮冲突 */
+.dyx-drag-handle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  flex: 0 0 auto !important;
+  width: 64px !important;
+  height: 28px !important;
+  margin: 0 0 2px !important;
+  padding: 0 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 8px !important;
+  background: rgba(20, 20, 26, 0.78) !important;
+  color: #fff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  cursor: grab !important;
+  pointer-events: auto !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  outline: none !important;
+}
+
+.dyx-drag-handle::before {
+  content: "" !important;
+  width: 16px !important;
+  height: 5px !important;
+  border-radius: 3px !important;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.65) 0 3px,
+    transparent 3px 5px
+  ) !important;
+}
+
+.dyx-drag-handle .dyx-drag-label {
+  display: inline-block !important;
+  color: #fff !important;
+  font: inherit !important;
+}
+
+.dyx-btn-stack--player.dyx-dragging .dyx-drag-handle {
+  cursor: grabbing !important;
+  background: rgba(254, 44, 85, 0.9) !important;
 }
 
 /* ============================================================
@@ -681,16 +734,4 @@
 
 .dyx-quick-open.dyx-openbatch-btn::after {
   display: none !important;
-}
-
-.dyx-btn-stack--player .dyx-download-btn,
-.dyx-btn-stack--player .dyx-addlist-btn,
-.dyx-btn-stack--player .dyx-openbatch-btn {
-  cursor: grab !important;
-}
-
-.dyx-btn-stack--player.dyx-dragging .dyx-download-btn,
-.dyx-btn-stack--player.dyx-dragging .dyx-addlist-btn,
-.dyx-btn-stack--player.dyx-dragging .dyx-openbatch-btn {
-  cursor: grabbing !important;
 }
