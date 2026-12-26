@@ -7,8 +7,8 @@ function dyxSaveBlob(e,n){let t=document.createElement("a");t.href=URL.createObj
     if(!a.ok)throw a.status===403?new Error("E1003"):a.status===404?new Error("E1007"):new Error("E1004");
     let c=parseInt(a.headers.get("content-length")||"0",10),d=a.body?.getReader();
     if(!d){let b=await a.blob();try{n?.({received:b.size,total:c||b.size,percent:100})}catch{}return b}
-    let l=[],u=0;
-    for(;;){let{done:h,value:i}=await d.read();if(h)break;l.push(i),u+=i.byteLength;try{n?.({received:u,total:c,percent:c>0?Math.min(99,Math.round(u/c*100)):-1})}catch{}}
+    let l=[],u=0,last=0;
+    for(;;){let{done:h,value:i}=await d.read();if(h)break;l.push(i),u+=i.byteLength;let p=Date.now();if(n&&(p-last>=80||(c>0&&u>=c))){last=p;try{n({received:u,total:c,percent:c>0?Math.min(99,Math.round(u/c*100)):-1})}catch{}}}
     let b=new Blob(l,{type:a.headers.get("content-type")||"video/mp4"});
     try{n?.({received:u,total:c||u,percent:100})}catch{}
     return b
